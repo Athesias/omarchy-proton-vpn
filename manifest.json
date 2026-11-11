@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.iamfitsum.omarchy-proton-vpn",
-  "name": "Proton VPN",
+  "id": "athesias.proton-vpn",
+  "name": "My Proton VPN",
   "version": "1.1.0",
-  "author": "Iamfitsum",
+  "author": "athesias (fork of Iamfitsum)",
   "license": "MIT",
   "description": "Proton VPN for the Omarchy bar: map, country/city picker, Kill Switch, NetShield, Always On, and split tunneling.",
   "kinds": [
@@ -16,7 +16,7 @@
     "barWidget": "Panel.qml"
   },
   "barWidget": {
-    "displayName": "Proton VPN",
+    "displayName": "My Proton VPN",
     "description": "Toggle Proton VPN, pick a country or city, and manage Kill Switch, NetShield, Always On and split tunneling.",
     "category": "Network",
     "allowMultiple": false,

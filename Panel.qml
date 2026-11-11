@@ -9,8 +9,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "io.github.iamfitsum.omarchy-proton-vpn"
-  ipcTarget: "io.github.iamfitsum.omarchy-proton-vpn"
+  moduleName: "athesias.proton-vpn"
+  ipcTarget: "athesias.proton-vpn"
   manageIpc: false
 
   // One keyboard cursor walks every section top to bottom. Each section has a
@@ -638,8 +638,9 @@ Panel {
     }
     onPressed: function(buttonCode) {
       if (!vpn) return
-      if (buttonCode === Qt.RightButton) vpn.toggle()
-      else if (buttonCode === Qt.MiddleButton) vpn.refresh()
+      // Local change: right-click opens the panel instead of connecting or
+      // disconnecting, so a stray click can't drop the tunnel.
+      if (buttonCode === Qt.MiddleButton) vpn.refresh()
       else root.toggle()
     }
   }
