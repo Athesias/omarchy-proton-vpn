@@ -335,6 +335,7 @@ Item {
   }
 
   function refresh() {
+    probeGtkApp()
     if (!installed) {
       probeInstalled()
       return
@@ -352,6 +353,12 @@ Item {
       whichProcess.command = ["which", "protonvpn"]
       whichProcess.running = true
     }
+    probeGtkApp()
+  }
+
+  // Fork: also run on every refresh, not only while the CLI is missing, so
+  // the "desktop app is installed" warning clears after the app is removed.
+  function probeGtkApp() {
     if (!pacmanProcess.running) {
       pacmanProcess.command = ["pacman", "-Q", "proton-vpn-gtk-app"]
       pacmanProcess.running = true
