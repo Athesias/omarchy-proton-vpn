@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -96,8 +97,12 @@ Panel {
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property color iconColor: vpn && vpn.connected ? foreground : dim
-  readonly property color barIconColor: vpn && vpn.connected
-                                        ? barForeground
+  // Fork: green only while nmcli shows the Proton tunnel up (linkActive),
+  // never just because a connect was requested.
+  readonly property bool tunnelUp: !!(vpn && vpn.linkActive)
+  readonly property color shieldGreen: "#3ee07a"
+  readonly property color barIconColor: tunnelUp
+                                        ? shieldGreen
                                         : Model.dimInk(barForeground)
 
   readonly property var quickActions: [
@@ -619,19 +624,62 @@ Panel {
     }
   }
 
+  // Fork: green glow behind the shield while the tunnel is really up. Kept
+  // outside the button's icon component so the bar's icon sizing ignores it.
+  Item {
+    id: shieldGlow
+    visible: root.tunnelUp
+    anchors.centerIn: button
+    width: Style.bar.iconSize
+    height: Style.bar.iconSize
+
+    ShieldIcon {
+      id: glowSource
+      anchors.fill: parent
+      iconSize: parent.width
+      color: root.shieldGreen
+      visible: false
+    }
+
+    MultiEffect {
+      source: glowSource
+      anchors.fill: glowSource
+      autoPaddingEnabled: true
+      shadowEnabled: true
+      shadowColor: root.shieldGreen
+      shadowBlur: 1.0
+      shadowOpacity: 1.0
+      shadowScale: 1.5
+      shadowHorizontalOffset: 0
+      shadowVerticalOffset: 0
+      blurMax: 40
+    }
+
+    // Second, tighter pass so the halo is bright near the shield.
+    MultiEffect {
+      source: glowSource
+      anchors.fill: glowSource
+      autoPaddingEnabled: true
+      shadowEnabled: true
+      shadowColor: root.shieldGreen
+      shadowBlur: 0.6
+      shadowOpacity: 1.0
+      shadowScale: 1.15
+      shadowHorizontalOffset: 0
+      shadowVerticalOffset: 0
+      blurMax: 16
+    }
+  }
+
   BarIconButton {
     id: button
     anchors.fill: parent
     bar: root.bar
     iconComponent: Component {
       Item {
-        ProtonIcon {
+        ShieldIcon {
           anchors.centerIn: parent
-          // The Proton mark is a solid triangle that fills its box corner to
-          // corner, so it reads larger than the neighbouring glyphs at equal
-          // size, trimmed to sit level with them.
-          iconSize: Style.space(11)
-          // No extra opacity: colour already carries the off-state.
+          iconSize: Style.space(12)
           color: root.barIconColor
         }
       }
