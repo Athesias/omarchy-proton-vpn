@@ -151,7 +151,6 @@ Panel {
     if (!vpn.installed) return [{ name: "install", count: 1 }]
     if (!vpn.signedIn) return [{ name: "signin", count: 1 }]
     var list = [{ name: "header", count: 1 }]
-    if (vpn.connected) list.push({ name: "change", count: 1 })
     if (nudgeVisible) list.push({ name: "nudge", count: 2 })
     list.push({ name: "quick", count: quickActions.length })
     list.push({ name: "tabs", count: tabs.length })
@@ -874,19 +873,7 @@ Panel {
             }
           }
 
-          ActionRow {
-            visible: vpn.connected && vpn.signedIn
-            width: parent.width
-            hasCursor: root.cursorActive && root.focusSection === "change"
-            title: "Change server"
-            subtitle: vpn.plusPlan
-                      ? "Connect to another random server"
-                      : "Connect to another random free server"
-            trailing: ""
-            enabled: !vpn.busy
-            onEntered: root.setCursorFromHover("change", 0)
-            onClicked: vpn.changeServer()
-          }
+          // Fork: "Change server" row removed; Quick connect > Random does the same.
 
           // ── Map ─────────────────────────────────────────────────────────
           WorldMap {
@@ -1425,7 +1412,7 @@ Panel {
             Text {
               visible: !root.drilled && !vpn.plusPlan
               width: parent.width
-              text: "Plus required to pick a country. Free: Fastest, or Change server."
+              text: "Plus required to pick a country. Free: Fastest, or Random."
               color: root.dim
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
